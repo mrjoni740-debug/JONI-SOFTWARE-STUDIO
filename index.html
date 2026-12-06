@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -7,82 +6,56 @@
 <title>JONI SOFTWARE STUDIO</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#080d19;color:white;
+ transition:.3s;
 }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #080d19;
-  color: white;
+header{
+ padding:25px 15px;text-align:center;
+ background:linear-gradient(135deg,#102b55,#101326);
+ border-bottom:2px solid #00bfff;
 }
-header {
-  padding: 25px 15px;
-  text-align: center;
-  background: linear-gradient(135deg,#102b55,#101326);
-  border-bottom: 2px solid #00bfff;
+header h1{color:#00c8ff;font-size:24px}
+header p{color:#b7c8df}
+.container{padding:18px;max-width:800px;margin:auto}
+.welcome,.card,.panel{
+ background:#121d32;padding:22px;
+ border-radius:14px;border:1px solid #263b5a;
+ text-align:center;
 }
-header h1 {
-  color: #00c8ff;
-  font-size: 25px;
+.welcome h2,.card h3{color:#00c8ff}
+.cards{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin-top:18px;
 }
-header p {
-  color: #b7c8df;
+button{
+ background:#008fd5;color:white;border:0;
+ padding:12px 18px;border-radius:8px;
+ cursor:pointer;margin-top:10px;
 }
-.container {
-  padding: 20px;
-  max-width: 800px;
-  margin: auto;
+button:active{background:#005e99}
+.panel{margin-top:18px;display:none}
+input{
+ max-width:100%;padding:12px;border-radius:8px;
+ border:1px solid #00bfff;margin:8px 0;
 }
-.welcome {
-  padding: 25px;
-  background: #111c30;
-  border-radius: 15px;
-  text-align: center;
-  border: 1px solid #164a77;
+#result{
+ margin-top:18px;padding:15px;
+ background:#101d31;border-radius:10px;
+ text-align:center;
 }
-.welcome h2 {
-  color: #00c8ff;
+footer{text-align:center;padding:25px;color:#8295ad}
+.light{
+ background:#eaf2ff;color:#101a2c;
 }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 15px;
-  margin-top: 20px;
+.light .card,.light .welcome,.light .panel{
+ background:#fff;color:#101a2c;
 }
-.card {
-  background: #121d32;
-  padding: 20px 10px;
-  text-align: center;
-  border-radius: 12px;
-  border: 1px solid #263b5a;
-}
-.card h3 {
-  color: #00c8ff;
-}
-button {
-  background: #008fd5;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 8px;
-  cursor: pointer;
-  margin-top: 10px;
-}
-button:active {
-  background: #005e99;
-}
-#result {
-  margin-top: 20px;
-  padding: 15px;
-  background: #101d31;
-  border-radius: 10px;
-  text-align: center;
-}
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #8295ad;
+@media(max-width:400px){
+ .cards{gap:8px}
+ .card{padding:15px 7px}
 }
 </style>
 </head>
@@ -90,63 +63,135 @@ footer {
 <body>
 
 <header>
-  <h1>⚡ JONI SOFTWARE STUDIO</h1>
-  <p>My First Professional Software</p>
+<h1>⚡ JONI SOFTWARE STUDIO</h1>
+<p>My First Professional Software</p>
 </header>
 
 <div class="container">
 
-  <section class="welcome">
-    <h2>WELCOME TO JONI STUDIO</h2>
-    <p>आपका अपना डिजिटल सॉफ्टवेयर प्लेटफॉर्म</p>
-    <button onclick="welcome()">START SOFTWARE</button>
-  </section>
+<section class="welcome">
+<h2>WELCOME TO JONI STUDIO</h2>
+<p>आपका अपना डिजिटल सॉफ्टवेयर प्लेटफॉर्म</p>
+<button onclick="welcome()">START SOFTWARE</button>
+</section>
 
-  <div class="cards">
+<div class="cards">
 
-    <div class="card">
-      <h3>🤖 AI SYSTEM</h3>
-      <p>AI फीचर्स</p>
-      <button onclick="show('AI System अभी निर्माणाधीन है।')">OPEN</button>
-    </div>
+<div class="card">
+<h3>🤖 AI SYSTEM</h3>
+<p>AI Assistant</p>
+<button onclick="openAI()">OPEN</button>
+</div>
 
-    <div class="card">
-      <h3>📁 FILE MANAGER</h3>
-      <p>फाइल मैनेजमेंट</p>
-      <button onclick="show('File Manager अभी निर्माणाधीन है।')">OPEN</button>
-    </div>
+<div class="card">
+<h3>📁 FILE MANAGER</h3>
+<p>फोन की फाइलें चुनें</p>
+<button onclick="openFiles()">OPEN</button>
+</div>
 
-    <div class="card">
-      <h3>⚙️ SETTINGS</h3>
-      <p>सॉफ्टवेयर सेटिंग</p>
-      <button onclick="show('Settings फीचर जल्द आएगा।')">OPEN</button>
-    </div>
+<div class="card">
+<h3>⚙️ SETTINGS</h3>
+<p>स्क्रीन सेटिंग</p>
+<button onclick="openSettings()">OPEN</button>
+</div>
 
-    <div class="card">
-      <h3>🌐 WEB TOOLS</h3>
-      <p>इंटरनेट टूल्स</p>
-      <button onclick="show('Web Tools फीचर जल्द आएगा।')">OPEN</button>
-    </div>
-
-  </div>
-
-  <div id="result">
-    SYSTEM STATUS: READY
-  </div>
+<div class="card">
+<h3>🌐 WEB TOOLS</h3>
+<p>इंटरनेट सर्च</p>
+<button onclick="openWeb()">OPEN</button>
+</div>
 
 </div>
 
-<footer>
-  © 2026 MR. JONI | JONI SOFTWARE STUDIO
-</footer>
+<div class="panel" id="filePanel">
+<h3>📁 FILE MANAGER</h3>
+<input type="file" id="fileInput" multiple>
+<div id="fileList">अपनी फाइल चुनें।</div>
+<button onclick="closePanels()">CLOSE</button>
+</div>
+
+<div class="panel" id="settingsPanel">
+<h3>⚙️ SETTINGS</h3>
+<p>स्क्रीन का रंग बदलें</p>
+<button onclick="toggleTheme()">LIGHT / DARK MODE</button>
+<button onclick="closePanels()">CLOSE</button>
+</div>
+
+<div class="panel" id="webPanel">
+<h3>🌐 WEB SEARCH</h3>
+<input id="searchText" placeholder="क्या सर्च करना है?">
+<br>
+<button onclick="searchWeb()">SEARCH GOOGLE</button>
+<button onclick="closePanels()">CLOSE</button>
+</div>
+
+<div id="result">SYSTEM STATUS: READY</div>
+
+</div>
+
+<footer>© 2026 MR. JONI | JONI SOFTWARE STUDIO</footer>
 
 <script>
-function show(message) {
-  document.getElementById("result").innerText = message;
+function show(message){
+ document.getElementById("result").innerText=message;
 }
 
-function welcome() {
-  show("JONI SOFTWARE STUDIO SUCCESSFULLY STARTED!");
+function welcome(){
+ show("JONI SOFTWARE STUDIO SUCCESSFULLY STARTED!");
+}
+
+function openAI(){
+ window.location.href="ai.html";
+}
+
+function closePanels(){
+ document.querySelectorAll(".panel").forEach(p=>{
+  p.style.display="none";
+ });
+}
+
+function openFiles(){
+ closePanels();
+ document.getElementById("filePanel").style.display="block";
+ show("FILE MANAGER OPENED");
+}
+
+function openSettings(){
+ closePanels();
+ document.getElementById("settingsPanel").style.display="block";
+ show("SETTINGS OPENED");
+}
+
+function openWeb(){
+ closePanels();
+ document.getElementById("webPanel").style.display="block";
+ show("WEB TOOLS OPENED");
+}
+
+function toggleTheme(){
+ document.body.classList.toggle("light");
+}
+
+function searchWeb(){
+ const q=document.getElementById("searchText").value.trim();
+ if(!q){
+  show("पहले कुछ लिखें।");
+  return;
+ }
+ window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank");
+}
+
+document.getElementById("fileInput").addEventListener("change",function(){
+ const files=Array.from(this.files);
+ document.getElementById("fileList").innerHTML=
+ files.length ? files.map(f=>"<p>"+escapeHTML(f.name)+"</p>").join("")
+ : "कोई फाइल नहीं चुनी गई।";
+});
+
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 </script>
 
