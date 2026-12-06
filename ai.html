@@ -2,109 +2,242 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JONI AI OMEGA</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JONI AI OMEGA 3.0</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#070d19;color:white;
- font-family:Arial,sans-serif;
+ margin:0;color:#eafaff;font-family:Arial,sans-serif;
+ background:#020611;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(circle at 50% 35%,#123b64 0%,transparent 38%),
+ radial-gradient(circle at 5% 10%,#064b6b55,transparent 35%),
+ radial-gradient(circle at 95% 85%,#087c4055,transparent 35%),
+ #020611;
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:repeating-linear-gradient(
+ transparent 0px,transparent 3px,#00d9ff08 4px
+ );
+ pointer-events:none;
 }
 header{
- text-align:center;padding:22px;
- background:#101d35;
- border-bottom:2px solid #00c8ff;
+ text-align:center;padding:16px 8px;
+ border-bottom:1px solid #00d9ff66;
+ background:#061326bb;
+ box-shadow:0 0 25px #00aaff44;
 }
-header h1{color:#00c8ff;margin:5px}
-header p{color:#9cb8d3}
-.container{max-width:750px;margin:auto;padding:16px}
+h1{
+ margin:4px;color:#7cecff;
+ letter-spacing:3px;
+ text-shadow:0 0 15px #00cfff;
+}
+header p{margin:7px;color:#9bbbd1;font-size:11px;letter-spacing:3px}
+.container{max-width:850px;margin:auto;padding:12px}
+.topline{
+ display:flex;justify-content:space-between;
+ color:#8cecff;font-size:11px;
+ border-bottom:1px solid #1b6684;padding:10px 3px;
+}
+.hero{
+ position:relative;height:330px;
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;
+}
+.ring{
+ position:absolute;width:270px;height:270px;
+ border:2px solid #00cfff66;border-radius:50%;
+ box-shadow:0 0 25px #00bfff55,inset 0 0 25px #00bfff33;
+ animation:rotate 12s linear infinite;
+}
+.ring:before,.ring:after{
+ content:"";position:absolute;inset:15px;
+ border:2px dashed #00dfff;
+ border-radius:50%;
+}
+.ring:after{
+ inset:35px;border-color:#ff9d37;
+ border-style:dotted;animation:rotate 7s linear infinite reverse;
+}
+.ring2{
+ position:absolute;width:320px;height:180px;
+ border:2px solid #35ffb5aa;border-radius:50%;
+ transform:rotate(-30deg);
+ animation:rotate 9s linear infinite;
+}
+.ring3{
+ position:absolute;width:320px;height:180px;
+ border:1px solid #ff9c32aa;border-radius:50%;
+ transform:rotate(30deg);
+ animation:rotate 11s linear infinite reverse;
+}
 .core{
- width:125px;height:125px;border-radius:50%;
- margin:20px auto;border:3px solid #00c8ff;
- box-shadow:0 0 25px #008cff;
- display:flex;align-items:center;
- justify-content:center;font-size:48px;
+ z-index:2;width:115px;height:115px;border-radius:50%;
+ display:flex;align-items:center;justify-content:center;
+ font-size:47px;
+ background:radial-gradient(circle,#b9faff,#0878a9 45%,#03152c 75%);
+ border:3px solid #8cf5ff;
+ box-shadow:0 0 20px #00cfff,0 0 55px #008cff,
+ inset 0 0 25px white;
+ animation:pulse 2s ease-in-out infinite;
 }
-.status{text-align:center;color:#00d9ff}
+.india{
+ position:absolute;right:8%;top:50%;
+ transform:translateY(-50%);
+ width:75px;height:100px;
+ background:linear-gradient(180deg,#ff9933 0 33%,#fff 33% 66%,#138808 66%);
+ clip-path:polygon(34% 0,65% 9%,75% 23%,90% 33%,
+ 79% 46%,87% 59%,68% 68%,63% 85%,48% 100%,
+ 39% 82%,24% 72%,18% 55%,3% 42%,20% 28%);
+ opacity:.85;
+ filter:drop-shadow(0 0 12px #00eaff);
+ animation:pulse 3s infinite;
+}
+.india:after{content:""}
+.hudlabel{
+ position:absolute;bottom:12px;text-align:center;
+ color:#6deaff;font-size:11px;letter-spacing:3px;
+ text-shadow:0 0 8px #00dfff;
+}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes pulse{
+ 0%,100%{filter:brightness(1);opacity:.85}
+ 50%{filter:brightness(1.5);opacity:1}
+}
+.panels{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:9px;margin:8px 0 18px;
+}
+.panel{
+ padding:12px 5px;text-align:center;
+ background:#071c30cc;
+ border:1px solid #087eaa;
+ border-radius:9px;
+ box-shadow:inset 0 0 15px #00bfff15,0 0 12px #00bfff22;
+}
+.panel b{display:block;color:#63eaff;font-size:12px}
+.panel span{display:block;color:#b5d5e4;font-size:10px;margin-top:7px}
 .chat{
- background:#101c30;border:1px solid #24476b;
- border-radius:14px;padding:15px;
- min-height:260px;margin-top:20px;
+ border:1px solid #087eaa;
+ border-radius:13px;background:#061426ed;
+ padding:13px;box-shadow:0 0 20px #00aaff22;
 }
-.messages{height:230px;overflow-y:auto}
+.chat h3{color:#6deaff;letter-spacing:2px}
+.messages{height:220px;overflow-y:auto}
 .msg{
- padding:12px;margin:10px 0;
- border-radius:10px;background:#1c304b;
+ padding:11px;margin:9px 0;
+ border-left:3px solid #00cfff;
+ background:#102a43;border-radius:5px;
  line-height:1.5;overflow-wrap:anywhere;
 }
-.user{background:#07517c;text-align:right}
-.input-area{display:flex;gap:8px;margin-top:12px}
+.user{border-left-color:#ff9b35;background:#173b53;text-align:right}
+.input-area{display:flex;gap:7px;margin-top:12px}
 input{
- min-width:0;flex:1;padding:14px;
- border-radius:9px;border:1px solid #2374a5;
- background:#081425;color:white;
+ flex:1;min-width:0;padding:13px;
+ border:1px solid #168bb3;border-radius:7px;
+ background:#020b18;color:white;
 }
 button{
- background:#009fe3;color:white;
- border:0;border-radius:9px;
- padding:12px;cursor:pointer;
+ border:1px solid #23cfff;color:#dffaff;
+ background:linear-gradient(135deg,#075078,#09243c);
+ padding:11px;border-radius:7px;
+ cursor:pointer;
 }
-button:disabled{opacity:.5}
-.actions{
- display:flex;gap:10px;justify-content:center;
- flex-wrap:wrap;margin-top:18px;
+button:active{transform:scale(.96)}
+.actions,.quick{
+ display:flex;gap:7px;justify-content:center;
+ flex-wrap:wrap;margin-top:12px;
 }
-.actions button{background:#153c60}
-.voice{background:#087caa!important}
-.note{
- color:#9cb8d3;text-align:center;
- font-size:12px;margin-top:15px;
- line-height:1.6;
+.note{text-align:center;color:#7daec5;font-size:11px;line-height:1.7}
+.back{display:block;margin:17px auto}
+@media(max-width:480px){
+ .hero{height:285px}
+ .ring{width:220px;height:220px}
+ .ring2,.ring3{width:270px;height:150px}
+ .core{width:95px;height:95px;font-size:39px}
+ .india{width:48px;height:75px;right:3%}
+ .panels{gap:5px}
+ .panel{padding:10px 2px}
 }
-.back{display:block;margin:10px auto}
 </style>
 </head>
 <body>
 
 <header>
 <h1>⚡ JONI AI OMEGA</h1>
-<p>YOUR PERSONAL AI ASSISTANT</p>
+<p>INDIAN HOLOGRAM INTELLIGENCE SYSTEM</p>
 </header>
 
 <div class="container">
 
+<div class="topline">
+<span>● SYSTEM ONLINE</span>
+<span id="clock">00:00:00</span>
+<span>INDIA 🇮🇳</span>
+</div>
+
+<div class="hero">
+<div class="ring"></div>
+<div class="ring2"></div>
+<div class="ring3"></div>
+<div class="india"></div>
 <div class="core">🤖</div>
-<div class="status" id="status">
-● JONI AI INTERFACE ONLINE
+<div class="hudlabel">JONI AI CORE • OMEGA 3.0</div>
+</div>
+
+<div class="panels">
+<div class="panel">
+<b>🇮🇳 INDIA</b>
+<span>KNOWLEDGE SYSTEM</span>
+</div>
+<div class="panel">
+<b>🎤 VOICE AI</b>
+<span id="voiceStatus">READY</span>
+</div>
+<div class="panel">
+<b>🌐 NETWORK</b>
+<span>WEB SEARCH</span>
+</div>
 </div>
 
 <div class="chat">
-<h3>💬 AI CHAT</h3>
+<h3>◈ JONI AI COMMAND CENTER</h3>
 
 <div class="messages" id="messages">
 <div class="msg">
-नमस्ते! मैं JONI AI OMEGA हूँ।
-आप हिंदी या अंग्रेजी में बात कर सकते हैं।
+नमस्कार! मैं JONI AI OMEGA हूँ।
+आप हिंदी में सवाल पूछ सकते हैं।
 </div>
 </div>
 
 <div class="input-area">
-<input id="question" placeholder="अपना सवाल लिखें...">
+<input id="question" placeholder="अपना सवाल लिखें..."
+onkeydown="if(event.key==='Enter')sendMessage()">
 <button onclick="sendMessage()">SEND</button>
 </div>
 
 <div class="actions">
-<button class="voice" id="micBtn" onclick="startVoice()">🎤 SPEAK</button>
-<button onclick="speakLast()">🔊 SPEAK REPLY</button>
-<button onclick="stopVoice()">🔇 STOP</button>
-<button onclick="greet()">👋 HELLO</button>
-<button onclick="clearChat()">🗑 CLEAR</button>
+<button onclick="startVoice()">🎤 SPEAK</button>
+<button onclick="speakLast()">🔊 REPLY</button>
+<button onclick="stopVoice()">⏹ STOP</button>
+<button onclick="clearChat()">CLEAR</button>
+</div>
+
+<div class="quick">
+<button onclick="ask('भारत की राजधानी क्या है?')">🇮🇳 INDIA</button>
+<button onclick="ask('भारत के राज्यों के नाम बताओ')">🗺️ STATES</button>
+<button onclick="ask('भारत का संविधान कब लागू हुआ?')">📜 CONSTITUTION</button>
 </div>
 </div>
 
 <p class="note" id="notice">
-VOICE SYSTEM READY<br>
-AI ENGINE: DEMO MODE
+OMEGA SYSTEM ACTIVE<br>
+ANIMATED HOLOGRAM • VOICE READY • BASIC KNOWLEDGE
 </p>
 
 <button class="back" onclick="location.href='index.html'">
@@ -114,138 +247,150 @@ AI ENGINE: DEMO MODE
 </div>
 
 <script>
-let lastReply = "";
-let recognition = null;
-let listening = false;
+let lastReply="";
+let recognition=null;
+let listening=false;
 
-const statusText = document.getElementById("status");
-const notice = document.getElementById("notice");
+const messages=document.getElementById("messages");
+const notice=document.getElementById("notice");
+
+function updateClock(){
+ document.getElementById("clock").textContent=
+ new Date().toLocaleTimeString("en-IN");
+}
+setInterval(updateClock,1000);
+updateClock();
 
 function addMessage(text,type){
- const box=document.getElementById("messages");
- const div=document.createElement("div");
- div.className="msg "+(type||"");
- div.textContent=text;
- box.appendChild(div);
- box.scrollTop=box.scrollHeight;
+ const d=document.createElement("div");
+ d.className="msg "+(type||"");
+ d.textContent=text;
+ messages.appendChild(d);
+ messages.scrollTop=messages.scrollHeight;
 }
 
 function reply(text){
  lastReply=text;
  addMessage(text);
+ speakLast();
+}
+
+function ask(q){
+ document.getElementById("question").value=q;
+ sendMessage();
+}
+
+function getAnswer(q){
+ const s=q.toLowerCase();
+
+ if(s.includes("राजधानी"))
+ return "भारत की राजधानी नई दिल्ली है।";
+
+ if(s.includes("संविधान"))
+ return "भारत का संविधान 26 नवंबर 1949 को अपनाया गया और 26 जनवरी 1950 को लागू हुआ।";
+
+ if(s.includes("राज्य"))
+ return "भारत में 28 राज्य और 8 केंद्र शासित प्रदेश हैं।";
+
+ if(s.includes("नमस्ते")||s.includes("नमस्कार"))
+ return "नमस्कार! JONI AI OMEGA आपकी सहायता के लिए तैयार है।";
+
+ if(s.includes("तुम कौन")||s.includes("नाम"))
+ return "मेरा नाम JONI AI OMEGA है। मैं आपका डिजिटल हिंदी सहायक हूँ।";
+
+ if(s.includes("भारत"))
+ return "भारत दक्षिण एशिया में स्थित है। इसकी राजधानी नई दिल्ली है। भारत में 28 राज्य और 8 केंद्र शासित प्रदेश हैं।";
+
+ return null;
 }
 
 function sendMessage(){
  const input=document.getElementById("question");
- const text=input.value.trim();
- if(!text)return;
+ const q=input.value.trim();
+ if(!q)return;
 
- addMessage(text,"user");
+ addMessage(q,"user");
  input.value="";
 
- reply("आपका संदेश प्राप्त हुआ! JONI AI का असली AI Engine अभी कनेक्ट नहीं है। अगले चरण में सुरक्षित AI सर्वर जोड़ेंगे।");
-}
+ const answer=getAnswer(q);
 
-function greet(){
- addMessage("नमस्ते!","user");
- reply("नमस्कार! मैं JONI AI OMEGA हूँ। आपका स्वागत है।");
-}
+ if(answer){
+  reply(answer);
+ }else{
+  const text="इस सवाल के लिए मुझे और जानकारी चाहिए। आप नीचे LIVE SEARCH दबाकर इंटरनेट पर खोज सकते हैं।";
+  lastReply=text;
+  addMessage(text);
 
-function clearChat(){
- stopVoice();
- document.getElementById("messages").innerHTML="";
- lastReply="";
- addMessage("नई बातचीत शुरू करें।");
+  const b=document.createElement("button");
+  b.textContent="🌐 LIVE SEARCH";
+  b.onclick=()=>window.open(
+   "https://www.google.com/search?q="+encodeURIComponent(q),
+   "_blank"
+  );
+  messages.appendChild(b);
+  messages.scrollTop=messages.scrollHeight;
+  speakLast();
+ }
 }
 
 function speakLast(){
- if(!lastReply){
-  notice.textContent="पहले कोई जवाब प्राप्त करें।";
-  return;
- }
-
- if(!("speechSynthesis" in window)){
-  notice.textContent="आपका ब्राउज़र Voice Output सपोर्ट नहीं करता।";
-  return;
- }
-
+ if(!lastReply||!("speechSynthesis" in window))return;
  speechSynthesis.cancel();
-
- const speech=new SpeechSynthesisUtterance(lastReply);
- speech.lang="hi-IN";
- speech.rate=0.95;
- speech.pitch=1;
-
- speechSynthesis.speak(speech);
- notice.textContent="🔊 JONI AI बोल रहा है...";
- speech.onend=()=>{
-  notice.textContent="VOICE SYSTEM READY";
- };
+ const u=new SpeechSynthesisUtterance(lastReply);
+ u.lang="hi-IN";
+ u.rate=.95;
+ u.onstart=()=>notice.textContent="🔊 JONI AI SPEAKING...";
+ u.onend=()=>notice.textContent="OMEGA SYSTEM ACTIVE";
+ speechSynthesis.speak(u);
 }
 
 function stopVoice(){
- if("speechSynthesis" in window){
-  speechSynthesis.cancel();
- }
-
- if(recognition && listening){
-  recognition.stop();
- }
-
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ if(recognition&&listening)recognition.stop();
  listening=false;
- statusText.textContent="● JONI AI INTERFACE ONLINE";
- notice.textContent="Voice बंद कर दी गई है।";
+ document.getElementById("voiceStatus").textContent="READY";
+ notice.textContent="VOICE STOPPED";
 }
 
 function startVoice(){
- const SpeechRecognition =
- window.SpeechRecognition ||
- window.webkitSpeechRecognition;
-
- if(!SpeechRecognition){
-  notice.textContent="Speech Recognition उपलब्ध नहीं है। Chrome में प्रयास करें।";
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){
+  notice.textContent="Chrome Speech Recognition उपलब्ध नहीं है।";
   return;
  }
+ if(listening)return;
 
- if(listening){
-  return;
- }
-
- recognition=new SpeechRecognition();
+ recognition=new SR();
  recognition.lang="hi-IN";
  recognition.continuous=false;
  recognition.interimResults=false;
 
  recognition.onstart=()=>{
   listening=true;
-  statusText.textContent="🎤 LISTENING...";
-  notice.textContent="बोलिए, JONI AI सुन रहा है।";
+  document.getElementById("voiceStatus").textContent="LISTENING";
+  notice.textContent="🎤 बोलिए, JONI AI सुन रहा है।";
  };
-
- recognition.onresult=(event)=>{
-  const transcript=event.results[0][0].transcript;
-  document.getElementById("question").value=transcript;
-  notice.textContent="आपकी आवाज टेक्स्ट में बदल गई। SEND दबाएं।";
+ recognition.onresult=e=>{
+  document.getElementById("question").value=e.results[0][0].transcript;
+  sendMessage();
  };
-
- recognition.onerror=(event)=>{
-  notice.textContent="Voice Error: "+event.error+
-  ". माइक्रोफोन अनुमति और इंटरनेट जांचें।";
+ recognition.onerror=e=>{
+  notice.textContent="VOICE ERROR: "+e.error;
  };
-
  recognition.onend=()=>{
   listening=false;
-  statusText.textContent="● JONI AI INTERFACE ONLINE";
+  document.getElementById("voiceStatus").textContent="READY";
  };
+ try{recognition.start();}
+ catch(e){notice.textContent="माइक्रोफोन दोबारा चालू करें।";}
+}
 
- try{
-  recognition.start();
- }catch(error){
-  notice.textContent="Voice शुरू नहीं हो सकी। दोबारा प्रयास करें।";
- }
+function clearChat(){
+ stopVoice();
+ messages.innerHTML="";
+ lastReply="";
+ addMessage("नई बातचीत शुरू करें।");
 }
 </script>
-
 </body>
 </html>
-
