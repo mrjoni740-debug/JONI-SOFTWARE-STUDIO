@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -21,12 +20,10 @@ header p{color:#9cb8d3}
 .container{max-width:750px;margin:auto;padding:16px}
 .core{
  width:125px;height:125px;border-radius:50%;
- margin:20px auto;
- border:3px solid #00c8ff;
+ margin:20px auto;border:3px solid #00c8ff;
  box-shadow:0 0 25px #008cff;
  display:flex;align-items:center;
- justify-content:center;
- font-size:48px;
+ justify-content:center;font-size:48px;
 }
 .status{text-align:center;color:#00d9ff}
 .chat{
@@ -52,14 +49,17 @@ button{
  border:0;border-radius:9px;
  padding:12px;cursor:pointer;
 }
+button:disabled{opacity:.5}
 .actions{
  display:flex;gap:10px;justify-content:center;
- margin-top:18px;
+ flex-wrap:wrap;margin-top:18px;
 }
 .actions button{background:#153c60}
+.voice{background:#087caa!important}
 .note{
  color:#9cb8d3;text-align:center;
  font-size:12px;margin-top:15px;
+ line-height:1.6;
 }
 .back{display:block;margin:10px auto}
 </style>
@@ -74,14 +74,17 @@ button{
 <div class="container">
 
 <div class="core">🤖</div>
-<div class="status">● JONI AI INTERFACE ONLINE</div>
+<div class="status" id="status">
+● JONI AI INTERFACE ONLINE
+</div>
 
 <div class="chat">
 <h3>💬 AI CHAT</h3>
+
 <div class="messages" id="messages">
 <div class="msg">
 नमस्ते! मैं JONI AI OMEGA हूँ।
-आप मुझसे हिंदी या अंग्रेजी में बात कर सकते हैं।
+आप हिंदी या अंग्रेजी में बात कर सकते हैं।
 </div>
 </div>
 
@@ -91,14 +94,17 @@ button{
 </div>
 
 <div class="actions">
+<button class="voice" id="micBtn" onclick="startVoice()">🎤 SPEAK</button>
+<button onclick="speakLast()">🔊 SPEAK REPLY</button>
+<button onclick="stopVoice()">🔇 STOP</button>
 <button onclick="greet()">👋 HELLO</button>
 <button onclick="clearChat()">🗑 CLEAR</button>
 </div>
 </div>
 
-<p class="note">
-AI ENGINE: अभी Demo Mode में है।
-असली AI जवाबों के लिए सुरक्षित AI API कनेक्शन जोड़ना बाकी है।
+<p class="note" id="notice">
+VOICE SYSTEM READY<br>
+AI ENGINE: DEMO MODE
 </p>
 
 <button class="back" onclick="location.href='index.html'">
@@ -108,6 +114,13 @@ AI ENGINE: अभी Demo Mode में है।
 </div>
 
 <script>
+let lastReply = "";
+let recognition = null;
+let listening = false;
+
+const statusText = document.getElementById("status");
+const notice = document.getElementById("notice");
+
 function addMessage(text,type){
  const box=document.getElementById("messages");
  const div=document.createElement("div");
@@ -115,6 +128,11 @@ function addMessage(text,type){
  div.textContent=text;
  box.appendChild(div);
  box.scrollTop=box.scrollHeight;
+}
+
+function reply(text){
+ lastReply=text;
+ addMessage(text);
 }
 
 function sendMessage(){
@@ -125,21 +143,109 @@ function sendMessage(){
  addMessage(text,"user");
  input.value="";
 
- addMessage(
- "आपका संदेश प्राप्त हुआ! JONI AI का असली AI Engine अभी कनेक्ट नहीं है। इसे अगले चरण में सुरक्षित AI सर्वर से जोड़ेंगे।"
- );
+ reply("आपका संदेश प्राप्त हुआ! JONI AI का असली AI Engine अभी कनेक्ट नहीं है। अगले चरण में सुरक्षित AI सर्वर जोड़ेंगे।");
 }
 
 function greet(){
- addMessage("नमस्ते! JONI AI OMEGA तैयार है।","user");
- addMessage("नमस्कार! मैं आपका JONI AI असिस्टेंट हूँ।");
+ addMessage("नमस्ते!","user");
+ reply("नमस्कार! मैं JONI AI OMEGA हूँ। आपका स्वागत है।");
 }
 
 function clearChat(){
+ stopVoice();
  document.getElementById("messages").innerHTML="";
+ lastReply="";
  addMessage("नई बातचीत शुरू करें।");
+}
+
+function speakLast(){
+ if(!lastReply){
+  notice.textContent="पहले कोई जवाब प्राप्त करें।";
+  return;
+ }
+
+ if(!("speechSynthesis" in window)){
+  notice.textContent="आपका ब्राउज़र Voice Output सपोर्ट नहीं करता।";
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ const speech=new SpeechSynthesisUtterance(lastReply);
+ speech.lang="hi-IN";
+ speech.rate=0.95;
+ speech.pitch=1;
+
+ speechSynthesis.speak(speech);
+ notice.textContent="🔊 JONI AI बोल रहा है...";
+ speech.onend=()=>{
+  notice.textContent="VOICE SYSTEM READY";
+ };
+}
+
+function stopVoice(){
+ if("speechSynthesis" in window){
+  speechSynthesis.cancel();
+ }
+
+ if(recognition && listening){
+  recognition.stop();
+ }
+
+ listening=false;
+ statusText.textContent="● JONI AI INTERFACE ONLINE";
+ notice.textContent="Voice बंद कर दी गई है।";
+}
+
+function startVoice(){
+ const SpeechRecognition =
+ window.SpeechRecognition ||
+ window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+  notice.textContent="Speech Recognition उपलब्ध नहीं है। Chrome में प्रयास करें।";
+  return;
+ }
+
+ if(listening){
+  return;
+ }
+
+ recognition=new SpeechRecognition();
+ recognition.lang="hi-IN";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+
+ recognition.onstart=()=>{
+  listening=true;
+  statusText.textContent="🎤 LISTENING...";
+  notice.textContent="बोलिए, JONI AI सुन रहा है।";
+ };
+
+ recognition.onresult=(event)=>{
+  const transcript=event.results[0][0].transcript;
+  document.getElementById("question").value=transcript;
+  notice.textContent="आपकी आवाज टेक्स्ट में बदल गई। SEND दबाएं।";
+ };
+
+ recognition.onerror=(event)=>{
+  notice.textContent="Voice Error: "+event.error+
+  ". माइक्रोफोन अनुमति और इंटरनेट जांचें।";
+ };
+
+ recognition.onend=()=>{
+  listening=false;
+  statusText.textContent="● JONI AI INTERFACE ONLINE";
+ };
+
+ try{
+  recognition.start();
+ }catch(error){
+  notice.textContent="Voice शुरू नहीं हो सकी। दोबारा प्रयास करें।";
+ }
 }
 </script>
 
 </body>
 </html>
+
